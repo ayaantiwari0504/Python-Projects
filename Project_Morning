@@ -1,0 +1,10 @@
+import time
+a = time.strftime("%H:%M:%S")
+if a == "06:00:00":
+    print("Good morning!")
+elif a == "12:00:00":
+    print("Good afternoon!")
+elif a == "18:00:00":
+    print("Good evening!")
+else:
+    print("Hello!")

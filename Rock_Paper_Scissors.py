@@ -1,4 +1,4 @@
-choice = input("Do you want to play Rock, Paper, Scissors? (yes/no): ")
+ choice = input("Do you want to play Rock, Paper, Scissors? (yes/no): ")
 while choice == "yes"or choice == "Yes":
     a = "Rock"
     b = "Paper"

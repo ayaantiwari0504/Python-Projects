@@ -12,7 +12,7 @@ while choice == "yes"or choice == "Yes":
         print("You lose! Scissors beats Paper.")
     elif d == ("Paper") and e == ("Rock"):
         print("You lose! Paper beats Rock.")
-    elif d == ("Rock") and e == ("Rock") or d == ("Scissors") and e == ("Scissors") or d == ("Paper") and e == ("Paper"):
+    elif d == ("Rock") and e == ("Rock") or ("rock") or d == ("Scissors") and e == ("Scissors") or ("scissors") or d == ("Paper") and e == ("Paper") or ("paper"):
         print("It's a tie!")
     else:
         print("You win! " + e + " beats " + d + ".")

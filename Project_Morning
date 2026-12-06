@@ -1,10 +1,12 @@
 import time
-a = time.strftime("%H:%M:%S")
-if a == "06:00:00":
+
+hour = int(time.strftime("%H"))
+
+if hour < 12:
     print("Good morning!")
-elif a == "12:00:00":
+elif hour < 18:
     print("Good afternoon!")
-elif a == "18:00:00":
+elif hour < 21:
     print("Good evening!")
 else:
-    print("Hello!")
+    print("Good night!")

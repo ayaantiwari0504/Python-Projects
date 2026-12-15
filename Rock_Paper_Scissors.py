@@ -1,44 +1,47 @@
-a = "Rock"
-b = "Paper"
-c = "Scissors"
 import tkinter as tk
-noob = tk.Tk()
-noob.geometry("400x400")
-noob.minsize(350, 350)
-noob.maxsize(600, 600)
-def rock():
-    import random
-    d = random.choice([a, b, c])
-    if d == ("Scissors") :
-       print("You win! Rock beats Scissors.")
-    elif d == ("Rock") :
-       print("It's a tie!")
-    else:
-        print("You lose!")
-def paper():
-    import random
-    d = random.choice([a, b, c])
-    if d == ("Rock") :
-       print("You win! Paper beats Rock.")
-    elif d == ("Paper") :
-       print("It's a tie!")
-    else:
-        print("You lose!")
-def scissors():
-    import random
-    d = random.choice([a, b, c])
-    if d == ("Paper") :
-       print("You win! Scissors beats Paper.")
-    elif d == ("Scissors") :
-       print("It's a tie!")
-    else:
-       print("You lose!")
+import random
 
+lol = tk.Tk()
+lol.geometry("400x400")
+lol.maxsize(400, 400)
+lol.minsize(400, 400)
 
-button1 = tk.Button(noob, text="Rock", command=rock)
-button1.pack(side=tk.TOP, bg="red", fill=tk.X)
-button2 = tk.Button(noob, text="Paper", command=paper, )
-button2.pack(anchor=tk.CENTER, bg="red", fill=tk.X)
-button3 = tk.Button(noob, text="Scissors", command=scissors)
-button3.pack(anchor=tk.CENTER, bg="red", fill=tk.X)
-noob.mainloop()
+ksi = tk.Label(lol, text="Enter Rock, Paper or Scissors")
+ksi.pack()
+
+player_input = tk.Entry(lol)
+player_input.pack()
+
+def game():
+    choices = ["Rock", "Paper", "Scissors"]
+    player = player_input.get()
+    computer = random.choice(choices)
+
+    if player not in choices:
+        computer_result.config(text="Please enter Rock, Paper or Scissors.")
+        return
+
+    if player == computer:
+        result = "It's a tie!"
+    elif (
+        (player == "Rock" and computer == "Scissors")
+        or (player == "Paper" and computer == "Rock")
+        or (player == "Scissors" and computer == "Paper")
+    ):
+        result = f"You win! {player} beats {computer}."
+    else:
+        result = f"You lose! {computer} beats {player}."
+
+    computer_result.config(text=f"Computer chose: {computer}")
+    result_label.config(text=result)
+    
+cd = tk.Button(lol, text="Ready", command=game)
+cd.pack()
+
+computer_result = tk.Label(lol, text="Computer chose:")
+computer_result.pack()
+
+result_label = tk.Label(lol, text="Result will appear here")
+result_label.pack()
+
+lol.mainloop()
